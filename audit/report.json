@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "module": "ziran/x25519",
+  "audit_kind": "source-review",
+  "reviewer": "Codex-assisted internal review",
+  "reviewed_at": "2026-12-10",
+  "source_commit": "6159465e319796d7629765a93d2a5e6bb52b8bb4",
+  "source_files": {
+    "keys.ts": "c95a2e9a77bab60f962b87f2ed32fe795ca42706e1e9c9204915a71ad78b6105",
+    "native.json": "c03d892c32235a130245c10a9844bb4360ec8536dfb38bc60c2f1ec3d0a05e4f",
+    "openssl.c": "a7c716919b7a80b8a2016eb760235ef33c746c8fbb3dae45bc37d4a68e27ec8e",
+    "zx-package.json": "9d3c73b9de2e85b79b81e6ed34651c8d8a2a3163bfc7686e2414e985776fcf85"
+  },
+  "status": "reviewed-with-findings",
+  "findings": [
+    {
+      "id": "X25519-1",
+      "severity": "low",
+      "status": "accepted",
+      "title": "ZX strings retain private keys and shared secrets",
+      "files": [
+        "keys.ts",
+        "openssl.c"
+      ],
+      "evidence": "The C bindings clear temporary byte and hexadecimal buffers. The public interface receives and returns secrets as ordinary ZX strings with the runtime string lifetime.",
+      "recommendation": "Limit the lifetime and copies of secret strings in the caller."
+    }
+  ],
+  "limitations": [
+    "Coverage includes the shared C bindings and package registration. OpenSSL internals and the application pairing protocol are outside this source review."
+  ],
+  "quantum": {
+    "classification": "Classical elliptic-curve key agreement",
+    "algorithms": [
+      "X25519 (RFC 7748)"
+    ]
+  },
+  "references": [
+    {
+      "title": "RFC 7748, Elliptic Curves for Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1",
+      "accessed_at": "2026-12-10"
+    },
+    {
+      "title": "OpenSSL EVP_PKEY-X25519",
+      "url": "https://docs.openssl.org/3.5/man7/EVP_PKEY-X25519/",
+      "accessed_at": "2026-12-10"
+    }
+  ],
+  "follow_up_reviews": [
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "6159465e319796d7629765a93d2a5e6bb52b8bb4",
+      "files": [
+        "keys.ts",
+        "native.json",
+        "openssl.c",
+        "zx-package.json"
+      ],
+      "scope": "Reviewed the three typed native operations, exact 32-byte hexadecimal input and output, OpenSSL object ownership, temporary secret cleansing and all-zero rejection. All targets use the same C source and the pinned Bytes hex helper.",
+      "verification": "Linux and private Chromium matched 24 cases, including the RFC 7748 Alice/Bob public keys and agreement, a noncanonical peer coordinate, the masked high bit, low-order rejection and generated-key agreement. Both Android ARM ABIs were packaged in an unsigned fixture. Strict C99 compilation, make check and npm run format:check passed."
+    }
+  ]
+}
