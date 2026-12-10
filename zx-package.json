@@ -9,7 +9,7 @@
     }
   },
   "dependencies": {
-    "ziran/bytes": "42bf5b19ca80f6256a2316f0a56e53eef94e5d95"
+    "ziran/bytes": "9cdb6f86deddfe995193bb40107d3535408a4f2f"
   },
   "hosts": {
     "native": "native.json"

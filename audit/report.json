@@ -9,7 +9,7 @@
     "keys.ts": "c95a2e9a77bab60f962b87f2ed32fe795ca42706e1e9c9204915a71ad78b6105",
     "native.json": "c03d892c32235a130245c10a9844bb4360ec8536dfb38bc60c2f1ec3d0a05e4f",
     "openssl.c": "a7c716919b7a80b8a2016eb760235ef33c746c8fbb3dae45bc37d4a68e27ec8e",
-    "zx-package.json": "3208cf2de84b1ac9863769d24d1ae1a5dda4fbe7feb80501f928ec8785aef3c9"
+    "zx-package.json": "f282d7f967864d37129679991a1c2b88989fdb8641ef485e9fcfebd24289137d"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -87,6 +87,15 @@
         "zx-package.json"
       ],
       "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "46661230c6f8bb29b36e32635a865c7c35f82d98",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the exact dependency pins with their reviewed manifest and verified each new pin descends from the old pin in its canonical repository. The changed declarations are ziran/bytes. Other manifest fields and reviewed file fingerprints matched. This follow-up reviewed the manifest changes."
     }
   ]
 }
