@@ -9,7 +9,7 @@
     "keys.ts": "c95a2e9a77bab60f962b87f2ed32fe795ca42706e1e9c9204915a71ad78b6105",
     "native.json": "c03d892c32235a130245c10a9844bb4360ec8536dfb38bc60c2f1ec3d0a05e4f",
     "openssl.c": "a7c716919b7a80b8a2016eb760235ef33c746c8fbb3dae45bc37d4a68e27ec8e",
-    "zx-package.json": "9d3c73b9de2e85b79b81e6ed34651c8d8a2a3163bfc7686e2414e985776fcf85"
+    "zx-package.json": "696ee12dcf825e7a7c97f25cc910e3e902bd5b536c4b6a5785154c404dbb2438"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -60,6 +60,15 @@
       ],
       "scope": "Reviewed the three typed native operations, exact 32-byte hexadecimal input and output, OpenSSL object ownership, temporary secret cleansing and all-zero rejection. All targets use the same C source and the pinned Bytes hex helper.",
       "verification": "Linux and private Chromium matched 24 cases, including the RFC 7748 Alice/Bob public keys and agreement, a noncanonical peer coordinate, the masked high bit, low-order rejection and generated-key agreement. Both Android ARM ABIs were packaged in an unsigned fixture. Strict C99 compilation, make check and npm run format:check passed."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "d43577ace1f6bf0732be6100a2f09ce524d4af88",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
     }
   ]
 }
