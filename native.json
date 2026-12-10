@@ -1,0 +1,30 @@
+{
+  "register": "zx_x25519_register",
+  "native": {
+    "sources": [
+      "openssl.c"
+    ],
+    "packages": [
+      "libcrypto >= 3.0.0"
+    ]
+  },
+  "android": {
+    "sources": [
+      "openssl.c"
+    ],
+    "packages": [
+      "libcrypto >= 3.0.0"
+    ]
+  },
+  "web": {
+    "sources": [
+      "openssl.c"
+    ],
+    "packages": [
+      "openssl"
+    ]
+  },
+  "dependencies": [
+    "bytes"
+  ]
+}
