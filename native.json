@@ -23,8 +23,5 @@
     "packages": [
       "openssl"
     ]
-  },
-  "dependencies": [
-    "bytes"
-  ]
+  }
 }
