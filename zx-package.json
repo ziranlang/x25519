@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/x25519",
+  "license": "BSD-3-Clause",
   "description": "X25519 key agreement.",
   "entries": {
     "keys": {
@@ -14,5 +15,5 @@
   "hosts": {
     "native": "native.json"
   },
-  "assets": ["audit/README.md", "audit/report.json"]
+  "assets": ["LICENSE", "audit/README.md", "audit/report.json"]
 }
